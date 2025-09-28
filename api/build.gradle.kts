@@ -20,6 +20,8 @@ repositories {
 }
 
 dependencies {
+	implementation(project(":core"))
+
 	implementation("org.springframework.boot:spring-boot-starter-web")
 	implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
@@ -37,3 +39,5 @@ kotlin {
 tasks.withType<Test> {
 	useJUnitPlatform()
 }
+
+tasks.register("prepareKotlinBuildScriptModel") {}
