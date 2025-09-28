@@ -1,10 +1,10 @@
-package org.seong.multiproject
+package org.seong.core
 
 import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest
 
 @SpringBootTest
-class MultiProjectApplicationTests {
+class CoreApplicationTests {
 
     @Test
     fun contextLoads() {

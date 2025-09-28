@@ -1,11 +1,11 @@
-package org.seong.multiproject
+package org.seong.core
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 
 @SpringBootApplication
-class MultiProjectApplication
+class CoreApplication
 
 fun main(args: Array<String>) {
-    runApplication<MultiProjectApplication>(*args)
+    runApplication<CoreApplication>(*args)
 }
