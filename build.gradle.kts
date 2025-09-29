@@ -4,6 +4,7 @@ plugins {
     id("org.springframework.boot") version "3.5.6"
     id("io.spring.dependency-management") version "1.1.7"
     jacoco
+    id("org.sonarqube") version "6.3.1.5724"
 }
 
 allprojects {
@@ -45,7 +46,22 @@ subprojects {
 
     tasks.jacocoTestReport {
         dependsOn(tasks.test)
+        reports {
+            xml.required.set(true)
+            csv.required.set(false)
+            html.required.set(true)
+        }
     }
 
     tasks.register("prepareKotlinBuildScriptModel") {}
+}
+
+// ./gradlew test jacocoTestReport sonar -Dsonar.token={SONAR_TOKEN}
+sonar {
+    properties {
+        property("sonar.host.url", "https://sonarcloud.io")
+        property("sonar.organization", "hseong3243")
+        property("sonar.projectName", "multi-module")
+        property("sonar.projectKey", "hseong3243_multi-module")
+    }
 }
