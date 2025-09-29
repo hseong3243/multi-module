@@ -1,3 +1,4 @@
 rootProject.name = "multi-project"
 include("core")
 include("api")
+include("coverage")
